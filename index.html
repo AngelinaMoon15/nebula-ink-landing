@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nebula Ink | Космическая Тату-Студия</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Космос фон -->
+  <canvas id="starfield"></canvas>
+  <div class="nebula-glow glow-1 breathing"></div>
+  <div class="nebula-glow glow-2 breathing-slow"></div>
+
+  <!-- Header -->
+  <header>
+    <div class="logo">NEBULA INK</div>
+    <div class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <nav id="nav-links">
+      <a href="#stats">О студии</a>
+      <a href="#approach">Подход</a>
+      <a href="#calculator">Стоимость</a>
+      <a href="#portfolio">Работы</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="hero-container fade-in">
+      <div class="hero-text">
+        <div class="badge breathing">✨ Искусство темной материи</div>
+        <h1>Создаем <br>ваш личный<br> космос</h1>
+        <p>Мы — Nebula Ink. Пространство, где премиальный сервис встречается с эстетикой вселенной. Только индивидуальные эскизы, глубокие смыслы и татуировки, которые притягивают взгляды, как гравитация.</p>
+        <a href="#calculator" class="btn">Узнать стоимость</a>
+      </div>
+      <div class="hero-image float-anim">
+        <img src="./img/hero-img.jpg" alt="Интерьер премиальной тату-студии Nebula">
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section id="stats" class="fade-in">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-num">10+</div>
+        <div class="stat-text">лет опыта у мастеров</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">5000+</div>
+        <div class="stat-text">созданных созвездий</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100%</div>
+        <div class="stat-text">стерильность и безопасность</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Approach -->
+  <section id="approach" class="fade-in">
+    <h2>Космический уровень мастерства</h2>
+    <div class="approach-container glass-card">
+      <div class="approach-content">
+        <h3>Искусство, неподвластное времени</h3>
+        <p>Для нас татуировка — это не просто краска под кожей, это проекция вашей личности. В Nebula Ink мы вдохновляемся космосом: его бесконечностью, загадочностью и красотой. Каждая линия в наших работах выверена с астрономической точностью.</p>
+        <p>Забудьте о боли и стрессе. Ваш сеанс пройдет в состоянии невесомости: удобные кушетки, расслабляющий эмбиент или ваш любимый рок, свежесваренный кофе и полная фокусировка мастера на вас.</p>
+        <ul class="benefits-list">
+          <li>✔️ <strong>Разработка эскиза:</strong> рисуем вместе с вами на iPad, создавая уникальную галактику.</li>
+          <li>✔️ <strong>Премиум пигменты:</strong> насыщенный черный, который не тускнеет со временем.</li>
+          <li>✔️ <strong>Стерильность:</strong> стандарты чистоты, как на космической станции.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Calculator -->
+  <section id="calculator" class="fade-in">
+    <h2>Рассчитайте свою идею</h2>
+    <p class="subtitle">Выберите параметры, чтобы узнать базовую стоимость.</p>
+    <div class="glass-card calc-container float-anim-slow">
+      <div class="calc-options">
+        <div class="calc-group">
+          <h3>Размер татуировки</h3>
+          <label><input type="radio" name="size" value="7000" checked> <span>Миниатюра (до 5 см)</span></label>
+          <label><input type="radio" name="size" value="15000"> <span>Средняя (от 5 до 15 см)</span></label>
+          <label><input type="radio" name="size" value="35000"> <span>Масштабная (от 15 см)</span></label>
+        </div>
+        <div class="calc-group">
+          <h3>Стилистика</h3>
+          <label><input type="radio" name="style" value="0" checked> <span>Графика / Лайнворк</span></label>
+          <label><input type="radio" name="style" value="5000"> <span>Цветная / Космос (+5 000 ₽)</span></label>
+          <label><input type="radio" name="style" value="8000"> <span>Сложное перекрытие (+8 000 ₽)</span></label>
+        </div>
+      </div>
+      <div class="calc-result">
+        <p>Ориентировочная цена:</p>
+        <div id="total-price">7 000 ₽</div>
+        <button class="btn" id="btn-discuss-open">Обсудить эскиз</button>
+        
+        <div class="hidden-form" id="discuss-form" style="display: none;">
+          <input type="text" id="discuss-name" placeholder="Как к вам обращаться?">
+          <input type="tel" id="discuss-phone" placeholder="Ваш номер телефона">
+          <button class="btn btn-small" id="btn-discuss-submit">Отправить</button>
+        </div>
+        
+        <div class="success-message" id="discuss-success" style="display: none;">
+          <p>Спасибо! Вам перезвонят в ближайшее время 💜</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio -->
+  <section id="portfolio" class="fade-in">
+    <h2>Наши работы</h2>
+    <div class="filters">
+      <button class="filter-btn active" data-filter="all">Все работы</button>
+      <button class="filter-btn" data-filter="realism">Реализм</button>
+      <button class="filter-btn" data-filter="japan">Япония</button>
+      <button class="filter-btn" data-filter="lettering">Леттеринг</button>
+      <button class="filter-btn" data-filter="graphics">Графика</button>
+      <button class="filter-btn" data-filter="newschool">Ньюскул</button>
+    </div>
+    <div class="portfolio-grid">
+      <div class="portfolio-item" data-category="realism"><img src="./img/tatu-realism-1.jpg" alt="Реализм1"></div>
+      <div class="portfolio-item" data-category="japan"><img src="./img/tatu-japan-1.jpg" alt="Япония1"></div>
+      <div class="portfolio-item" data-category="lettering"><img src="./img/tatu-lettering-1.jpg" alt="Леттеринг1"></div>
+      <div class="portfolio-item" data-category="graphics"><img src="./img/tatu-graphic-1.jpg" alt="Графика1"></div>
+      <div class="portfolio-item" data-category="newschool"><img src="./img/tatu-newschool-1.jpg" alt="Ньюскул1"></div>
+      <div class="portfolio-item" data-category="graphics"><img src="./img/tatu-graphic-2.jpg" alt="Графика2"></div>
+      <div class="portfolio-item" data-category="graphics"><img src="./img/tatu-graphic-3.jpg" alt="Графика3"></div>
+      <div class="portfolio-item" data-category="lettering"><img src="./img/tatu-lettering-2.jpg" alt="Леттеринг2"></div>
+      <div class="portfolio-item" data-category="japan"><img src="./img/tatu-japan-2.jpg" alt="Япония2"></div>
+      <div class="portfolio-item" data-category="realism"><img src="./img/tatu-realism-2.jpg" alt="Реализм2"></div>
+      <div class="portfolio-item" data-category="newschool"><img src="./img/tatu-newschool-2.jpg" alt="Ньюскул2"></div>
+      <div class="portfolio-item" data-category="graphics"><img src="./img/tatu-graphic-4.jpg" alt="Графика4"></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="fade-in">
+    <h2>Частые вопросы</h2>
+    <div class="faq-container glass-card">
+      <div class="faq-item">
+        <button class="faq-question">Это больно? <span>+</span></button>
+        <div class="faq-answer"><p>У всех разный болевой порог. Мы используем лучшие машинки, которые минимально травмируют кожу. Это больше похоже на легкое царапанье. Плюс, атмосфера поможет вам расслабиться!</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Как подготовиться к сеансу? <span>+</span></button>
+        <div class="faq-answer"><p>Хорошо выспитесь, плотно покушайте и не пейте алкоголь за сутки до сеанса. Увлажняйте кожу кремом в месте будущей татуировки за пару дней — так пигмент ляжет идеально.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Делаете ли вы перекрытие? <span>+</span></button>
+        <div class="faq-answer"><p>Конечно! Кавер-ап — одна из наших сильных сторон. Приходите на бесплатную консультацию, мы придумаем крутой эскиз для перекрытия старой работы.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Сколько времени занимает один сеанс? <span>+</span></button>
+        <div class="faq-answer"><p>Продолжительность сеанса зависит от размера и сложности эскиза. В среднем один сеанс длится от 3 до 5 часов. Мы заранее сориентируем вас по времени на этапе консультации.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Можно ли использовать обезболивающее? <span>+</span></button>
+        <div class="faq-answer"><p>Мы не рекомендуем использовать мази-анестетики перед сеансом, так как они меняют структуру кожи и усложняют процесс нанесения пигмента. Если во время работы будет тяжело терпеть, мастер сделает небольшую паузу.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">Как ухаживать за татуировкой после сеанса? <span>+</span></button>
+        <div class="faq-answer"><p>После сеанса мастер наклеит вам специальную заживляющую пленку или сделает компресс, а также подробно расскажет о правилах ухода и выдаст памятку. Главное — держать татуировку в чистоте и беречь от прямых солнечных лучей.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacts -->
+  <section id="contact" class="fade-in">
+    <div class="contact-wrapper glass-card">
+      <div class="contact-form">
+        <h2>Свяжитесь с нами</h2>
+        <p>Оставьте заявку, и наш администратор напишет вам для обсуждения деталей.</p>
+        
+        <div class="contact-address-info">
+          <div class="address-item">
+            <span class="address-icon">📍</span>
+            <div class="address-text">
+              <div class="address-main">Москва, ул. Тверская, 15</div>
+              <div class="address-secondary">м. Тверская (5 минут пешком)</div>
+            </div>
+          </div>
+          
+          <div class="address-item">
+            <span class="address-icon">⏰</span>
+            <div class="address-text">
+              <div class="address-main">Ежедневно 11:00 - 22:00</div>
+              <div class="address-secondary">По предварительной записи</div>
+            </div>
+          </div>
+        </div>
+        
+        <div id="contact-inputs-group">
+          <input type="text" id="contact-name" placeholder="Ваше имя">
+          <input type="tel" id="contact-phone" placeholder="Телефон или Telegram">
+          <button class="btn btn-full breathing" id="btn-contact-submit">Записаться на сеанс</button>
+        </div>
+  
+        <div class="success-message" id="contact-success" style="display: none;">
+          <p>✨ Спасибо! С вами свяжутся для обсуждения деталей.</p>
+        </div>
+      </div>
+      
+      <div class="contact-map">
+        <iframe src="https://yandex.ru/map-widget/v1/?ll=37.605051%2C55.764126&z=17&pt=37.605051%2C55.764126%2Cpm2rdm&l=map&theme=dark" frameborder="0" allowfullscreen="true"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="logo">NEBULA INK</div>
+    <div class="socials">
+      <a href="#">Instagram</a> | <a href="#">Telegram</a> | <a href="#">VK</a>
+    </div>
+    <p>&copy; 2026 Nebula Ink. Мы создаем космос.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
